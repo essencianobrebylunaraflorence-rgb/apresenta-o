@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aleyda Figueira | Perfil Profissional</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; background-color: #EFEBE9; margin: 0; }
+        .font-serif { font-family: 'Bodoni Moda', serif !important; }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 2px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(62, 39, 35, 0.1); border-radius: 10px; }
+
+        /* Animations */
+        .shadow-premium {
+            box-shadow: 0 0 15px rgba(62, 39, 35, 0.1), 0 0 30px rgba(62, 39, 35, 0.05);
+        }
+
+        .animate-pulse-luxury {
+            animation: pulse-luxury 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-luxury {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(62, 39, 35, 0.15), inset 0 0 0px rgba(255, 255, 255, 0); 
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 35px rgba(62, 39, 35, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.05); 
+                transform: scale(1.005);
+            }
+        }
+
+        .crystal-glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+        }
+
+        .brilho-cristalino {
+            position: absolute;
+            top: -150%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(45deg, transparent 45%, rgba(255, 255, 255, 0.1) 50%, transparent 55%);
+            animation: crystal-move 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes crystal-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100%, 100%); }
+        }
+
+        .shimmer-tech {
+            background: linear-gradient(90deg, #3E2723 0%, #917C5D 45%, #ffffff 50%, #917C5D 55%, #3E2723 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        #loader { z-index: 9999; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const LucideIcon = ({ name, size = 18, strokeWidth = 1.5, className = "" }) => {
+            const icons = {
+                User: <g><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>,
+                Sparkles: <g><path d="m12 3 1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></g>,
+                Cpu: <g><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></g>,
+                Phone: <g><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>,
+                Mail: <g><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g>,
+                Instagram: <g><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></g>,
+                ChevronRight: <g><path d="m9 18 6-6-6-6"/></g>,
+                X: <g><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>,
+                Layers: <g><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m2.2 12.91 8.95 4.07a2 2 0 0 0 1.7 0l8.95-4.07"/><path d="m2.2 17.91 8.95 4.07a2 2 0 0 0 1.7 0l8.95-4.07"/></g>,
+                Compass: <g><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></g>,
+                Award: <g><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></g>,
+                Target: <g><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>,
+                Quote: <g><path d="M3 21c3 0 7-1 7-8V5H2v8h5c0 2-1 3-3 3 0 2 1 5 1 5zm12 0c3 0 7-1 7-8V5h-8v8h5c0 2-1 3-3 3 0 2 1 5 1 5z"/></g>,
+                Copy: <g><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>,
+                Check: <g><path d="M20 6 9 17l-5-5"/></g>,
+                ArrowRight: <g><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>,
+                MessageSquare: <g><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></g>,
+                Gem: <g><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></g>
+            };
+
+            return (
+                <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    width={size} 
+                    height={size} 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth={strokeWidth} 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    className={className}
+                >
+                    {icons[name] || null}
+                </svg>
+            );
+        };
+
+        const App = () => {
+          const [loading, setLoading] = useState(true);
+          const [showWelcome, setShowWelcome] = useState(false);
+          const [appReady, setAppReady] = useState(false);
+          const [activeModal, setActiveModal] = useState(null);
+          const [showContact, setShowContact] = useState({ type: null, value: '' });
+          const [showCollabModal, setShowCollabModal] = useState(false);
+          const [activeTechTab, setActiveTechTab] = useState(0);
+          const [copied, setCopied] = useState(false);
+          const [lastCopied, setLastCopied] = useState(null);
+
+          const technologies = ["Hostinger", "Canva", "Gemini", "Copilot", "Grok", "Codepen", "Replit"];
+
+          useEffect(() => {
+            const timerLoader = setTimeout(() => {
+              setLoading(false);
+              const timerWelcome = setTimeout(() => {
+                setShowWelcome(true);
+              }, 1000);
+              return () => clearTimeout(timerWelcome);
+            }, 2000);
+            return () => clearTimeout(timerLoader);
+          }, []);
+
+          useEffect(() => {
+            if (appReady) {
+              const timer = setInterval(() => {
+                setActiveTechTab(p => (p + 1) % technologies.length);
+              }, 4000);
+              return () => clearInterval(timer);
+            }
+          }, [appReady]);
+
+          const sections = [
+            {
+              id: 'perfil',
+              title: 'Perfil & Lema',
+              icon: <LucideIcon name="User" />,
+              content: (
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <p className="leading-relaxed font-light">Sou uma designer autodidata, criadora editorial e diretora estética especializada em construir identidades digitais profundas, proprietárias e impossíveis de replicar.</p>
+                    <p className="leading-relaxed font-light">O meu trabalho é orientado para serviços digitais, estratégias e ferramentas que permitem a uma marca criar identidade, dar voz, posicionar-se com clareza e impactar através do seu diferencial real.</p>
+                    <p className="leading-relaxed font-light text-sm opacity-80">Acredito que marcas premium e de luxo valorizam aquilo que permanece na mente do cliente: a experiência, o detalhe, a sensação de exclusividade e a narrativa que as acompanha. E é exatamente para isso que existo — e nisto que atuo.</p>
+                  </div>
+                  <div className="p-6 bg-[#3E2723]/5 border-l-2 border-[#3E2723]/20">
+                    <h4 className="text-[10px] uppercase tracking-widest mb-2 opacity-50 font-bold">Lema Profissional</h4>
+                    <p className="text-sm leading-relaxed italic">"O cliente deve escolher-me por ser eu a fazer. Porque cada criação que entrego carrega a minha assinatura, a minha visão e o meu rigor. O sucesso não é consequência do acaso — é consequência da autoria."</p>
+                  </div>
+                </div>
+              )
+            },
+            {
+              id: 'atuacao',
+              title: 'Expertise Editorial',
+              icon: <LucideIcon name="Compass" />,
+              content: (
+                <div className="space-y-8 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar text-[#3E2723]">
+                  <section>
+                    <h4 className="text-[10px] uppercase tracking-[0.2em] mb-4 font-bold border-b border-[#3E2723]/10 pb-2">Gestão de Redes Sociais</h4>
+                    <ul className="grid grid-cols-1 gap-2 text-sm font-light pl-4">
+                      <li className="list-disc leading-tight">Planeamento editorial com narrativa estratégica</li>
+                      <li className="list-disc leading-tight">Criação de criativos premium com linguagem editorial</li>
+                      <li className="list-disc leading-tight">Desenvolvimento de calendários com coerência visual</li>
+                      <li className="list-disc leading-tight">Copywriting institucional e narrativo</li>
+                      <li className="list-disc leading-tight">Análise de métricas e otimização contínua</li>
+                      <li className="list-disc leading-tight">Gestão de identidade visual e posicionamento digital</li>
+                      <li className="list-disc leading-tight">Campanhas com personagens artificiais exclusivas</li>
+                      <li className="list-disc leading-tight">Publicidade editorial aplicada ao branding</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4 className="text-[10px] uppercase tracking-[0.2em] mb-4 font-bold border-b border-[#3E2723]/10 pb-2">Direção Criativa & Estética Autoral</h4>
+                    <ul className="grid grid-cols-1 gap-2 text-sm font-light pl-4">
+                      <li className="list-disc leading-tight">Criação de universos visuais completos</li>
+                      <li className="list-disc leading-tight">Estética proprietária e assinatura visual</li>
+                      <li className="list-disc leading-tight">Direção de arte para coleções e vitrines digitais</li>
+                      <li className="list-disc leading-tight">Narrativas visuais profundas e coerentes</li>
+                      <li className="list-disc leading-tight">Arquitetura de identidade com profundidade conceptual</li>
+                      <li className="list-disc leading-tight">Criação de personagens artificiais como arquétipos</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4 className="text-[10px] uppercase tracking-[0.2em] mb-4 font-bold border-b border-[#3E2723]/10 pb-2">Design Digital & Editorial</h4>
+                    <ul className="grid grid-cols-1 gap-2 text-sm font-light pl-4">
+                      <li className="list-disc leading-tight">Revistas digitais, catálogos e materiais imersivos</li>
+                      <li className="list-disc leading-tight">Portfólios com storytelling visual</li>
+                      <li className="list-disc leading-tight">Loadingpages e layouts autorais do zero</li>
+                      <li className="list-disc leading-tight">Produção de criativos para campanhas e produtos</li>
+                      <li className="list-disc leading-tight">Organização visual e finalização no Canva</li>
+                      <li className="list-disc leading-tight">Arquitetura de vitrines editoriais para serviços</li>
+                    </ul>
+                  </section>
+                </div>
+              )
+            },
+            {
+              id: 'tecnologia',
+              title: 'IA Aplicada ao Design',
+              icon: <LucideIcon name="Cpu" />,
+              content: (
+                <div className="space-y-6">
+                  <div className="p-5 bg-white/40 border border-white/60 rounded-2xl">
+                    <h4 className="text-xs font-bold mb-3 text-[#3E2723]">IA como Assistente Técnico</h4>
+                    <p className="text-sm font-light leading-relaxed mb-4 text-[#3E2723]">Utilização estratégica da Inteligência Artificial para potencializar a autoria sem perder a essência humana.</p>
+                  </div>
+                  <ul className="text-sm font-light space-y-3 pl-4 text-[#3E2723]">
+                    <li className="list-disc">Criação de prompts avançados para imagens e conceitos</li>
+                    <li className="list-disc">Desenvolvimento de acervos visuais exclusivos</li>
+                    <li className="list-disc">Criação de personagens artificiais de marca</li>
+                    <li className="list-disc">Integração estratégica da IA no fluxo do ateliê</li>
+                    <li className="list-disc">Construção de estética editorial tecnológica</li>
+                  </ul>
+                </div>
+              )
+            },
+            {
+              id: 'atelie',
+              title: 'O Ateliê Intelectual',
+              icon: <LucideIcon name="Layers" />,
+              content: (
+                <div className="space-y-6 text-[#3E2723]">
+                  <p className="text-sm text-center font-medium italic">"A marca Lunara Florence é uma obra autoral e editorial de <span className="font-serif font-bold">Aleyda Figueira</span>, servindo como uma vitrine digital."</p>
+                  <div className="p-4 bg-[#3E2723]/5 rounded-xl text-xs font-light leading-relaxed text-justify">
+                    Este ateliê intelectual é o núcleo exclusivo de <span className="font-serif font-bold">Aleyda Figueira</span>, onde a sua criatividade é a referência absoluta. Aqui não se produz: arquitetam-se universos que fundem estética, narrativa e filosofia. As personagens desenvolvidas são arquétipos visuais, propriedade intelectual exclusiva e impossível de replicar.
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 text-[9px] uppercase tracking-widest text-center font-bold">
+                    <div className="p-3 border border-stone-200 rounded-lg bg-white/40">Autoral na origem</div>
+                    <div className="p-3 border border-stone-200 rounded-lg bg-white/40">Institucional na voz</div>
+                    <div className="p-3 border border-stone-200 rounded-lg bg-white/40">Editorial na estética</div>
+                    <div className="p-3 border border-stone-200 rounded-lg bg-white/40">Luxuosa na presença</div>
+                  </div>
+                </div>
+              )
+            },
+            {
+              id: 'manifesto',
+              title: 'O Manifesto',
+              icon: <LucideIcon name="Quote" />,
+              content: (
+                <div className="space-y-6 font-light leading-relaxed text-sm text-[#3E2723] max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
+                  <p className="font-bold">"Essência nobre, conteúdos fascinantes."</p>
+                  <p>Acredito que o futuro não é montra, mas obra em construção. Que se constrói com clareza, detalhe e confiança. E que o que define a identidade de uma marca é a essência que se reflete no detalhe de tudo o que cria.</p>
+                  <p className="font-medium border-t border-stone-200 pt-4">O futuro pertence às marcas que tratam cada peça como obra, cada detalhe como assinatura, cada gesto como continuidade, cada criação como legado.</p>
+                  <p>É nesse espaço — entre intenção e execução — que nasce o meu trabalho: profundo, autoral, editorial e impossível de replicar.</p>
+                </div>
+              )
+            }
+          ];
+
+          const copyToClipboard = (text, identifier = null) => {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            try {
+              document.execCommand('copy');
+              if (identifier) {
+                setLastCopied(identifier);
+                setTimeout(() => setLastCopied(null), 2000);
+              } else {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              }
+            } catch (err) { console.error('Falha ao copiar', err); }
+            document.body.removeChild(el);
+          };
+
+          return (
+            <div className={`min-h-screen relative font-sans text-stone-800 bg-[#EFEBE9] selection:bg-[#3E2723] selection:text-[#EFEBE9] overflow-x-hidden ${!appReady ? 'h-screen overflow-hidden' : ''}`}>
+              
+              {/* 1. Loader (Shutters) */}
+              <div id="loader" className={`fixed inset-0 flex transition-all duration-700 pointer-events-none`}>
+                <div className={`flex-1 bg-[#3E2723] transition-transform duration-[1200ms] ease-[cubic-bezier(0.87,0,0.13,1)] flex items-center justify-end pr-3 ${!loading ? '-translate-x-full' : 'translate-x-0'}`}>
+                  <span className={`font-serif text-[#EFEBE9] text-2xl tracking-[0.5em] uppercase transition-opacity duration-500 whitespace-nowrap ${!loading ? 'opacity-0' : 'opacity-100'}`}>
+                    Aleyda
+                  </span>
+                </div>
+                <div className={`flex-1 bg-[#3E2723] transition-transform duration-[1200ms] ease-[cubic-bezier(0.87,0,0.13,1)] flex items-center justify-start pl-3 ${!loading ? 'translate-x-full' : 'translate-x-0'}`}>
+                  <span className={`font-serif text-[#EFEBE9] text-2xl tracking-[0.5em] uppercase transition-opacity duration-500 whitespace-nowrap ${!loading ? 'opacity-0' : 'opacity-100'}`}>
+                    Figueira
+                  </span>
+                </div>
+              </div>
+
+              {/* 2. Mensagem de Boas-Vindas */}
+              {showWelcome && !appReady && (
+                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center px-8 text-center bg-[#EFEBE9] fade-in">
+                   <div className="max-w-3xl space-y-8">
+                      <div className="space-y-4">
+                        <h2 className="text-[10px] uppercase tracking-[0.5em] text-[#3E2723] font-bold">
+                          A Entrada para o Universo Profissional de <span className="font-serif">Aleyda Figueira</span>
+                        </h2>
+                        <p className="text-xl md:text-3xl font-serif text-[#3E2723] italic">
+                          Onde Estratégia Encontra Estética. Onde Execução Se Torna Experiência.
+                        </p>
+                      </div>
+
+                      <div className="space-y-6 text-sm md:text-base font-light leading-relaxed text-stone-600">
+                        <p>
+                          Empresas que desejam elevar o atendimento, otimizar processos e garantir a execução impecável dos seus projetos precisam de rigor, clareza e visão. 
+                        </p>
+                        <p>
+                          Esta página apresenta quem sou, como atuo e de que forma o meu ateliê intelectual transforma atendimento, direção criativa e gestão de projetos em estruturas sólidas, eficientes e visualmente memoráveis.
+                        </p>
+                        <p className="font-medium text-[#3E2723]">
+                          Bem-vindo ao ponto onde profundidade conceptual, estética editorial e excelência operacional se unem.
+                        </p>
+                      </div>
+
+                      <div className="pt-8">
+                        <button 
+                          onClick={() => setAppReady(true)}
+                          className="px-12 py-5 border border-[#3E2723] text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-[#3E2723] hover:text-[#EFEBE9] transition-all duration-500 flex items-center gap-6 mx-auto group shadow-sm"
+                        >
+                          Aceder ao Perfil Profissional
+                          <LucideIcon name="ArrowRight" size={16} className="group-hover:translate-x-2 transition-transform" />
+                        </button>
+                      </div>
+                   </div>
+                </div>
+              )}
+
+              {/* 3. Perfil Profissional Principal */}
+              {appReady && (
+                <div className="relative z-10 max-w-lg mx-auto px-8 py-16 flex flex-col min-h-screen fade-in">
+                  
+                  <header className="mb-16 text-center relative">
+                    <div className="flex justify-center mb-8">
+                      <div className="w-px h-12 bg-gradient-to-b from-transparent via-stone-300 to-transparent"></div>
+                    </div>
+                    
+                    <h2 className="text-[8px] md:text-[9px] uppercase tracking-[0.5em] text-stone-400 font-light mb-6">
+                      Ateliê Intelectual • <span className="font-serif text-[#3E2723] font-bold">ALEYDA FIGUEIRA</span>
+                    </h2>
+                    
+                    <h1 className="text-4xl md:text-5xl font-extralight tracking-tight text-[#3E2723] mb-8 font-serif uppercase">
+                      ALEYDA FIGUEIRA
+                    </h1>
+                    
+                    <div className="text-[9px] md:text-[10px] tracking-[0.4em] text-stone-500 font-light mb-6 flex flex-wrap items-center justify-center gap-3">
+                      <span className="whitespace-nowrap uppercase">designer gráfica editorial</span>
+                      <div className="w-1 h-1 rounded-full bg-stone-300 hidden md:block"></div>
+                      <span className="whitespace-nowrap uppercase">diretora estética</span>
+                    </div>
+
+                    <p className="text-[9px] uppercase tracking-[0.3em] text-stone-400 font-light opacity-70">
+                      Fundadora da marca Lunara Florence
+                    </p>
+                  </header>
+
+                  <main className="grid grid-cols-1 gap-4 flex-grow relative">
+                    {sections.map((section) => (
+                      <button
+                        key={section.id}
+                        onClick={() => setActiveModal(section)}
+                        className="group relative flex items-center justify-between p-6 bg-white/30 backdrop-blur-md border border-white/40 rounded-3xl transition-all duration-700 hover:bg-white/60 hover:shadow-xl hover:-translate-y-1 active:scale-[0.98]"
+                      >
+                        <div className="flex items-center gap-6">
+                          <div className="w-12 h-12 rounded-full bg-white/80 border border-stone-100 flex items-center justify-center text-stone-400 group-hover:text-[#3E2723] group-hover:rotate-12 transition-all shadow-inner">
+                            {section.icon}
+                          </div>
+                          <div className="text-left">
+                            <span className="block text-[11px] font-light tracking-[0.2em] uppercase text-stone-500 group-hover:text-[#3E2723] transition-colors">{section.title}</span>
+                          </div>
+                        </div>
+                        <LucideIcon name="ChevronRight" size={14} className="text-stone-300 group-hover:text-stone-500 group-hover:translate-x-1 transition-all" />
+                      </button>
+                    ))}
+
+                    <button 
+                      onClick={() => setShowCollabModal(true)}
+                      className="mt-6 w-full p-6 bg-[#3E2723] text-[#EFEBE9] rounded-none shadow-premium animate-pulse-luxury hover:bg-[#2D1B19] transition-all duration-500 flex items-center justify-center gap-6 group overflow-hidden relative border-t border-white/10"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[1500ms]"></div>
+                      <span className="text-[10px] uppercase tracking-[0.6em] font-bold">Quero colaborar contigo</span>
+                    </button>
+
+                    <section className="mt-8 mb-4 px-2 text-center overflow-hidden">
+                        <span className="text-[9px] tracking-[0.5em] uppercase text-stone-400 mb-6 block font-bold">Infraestrutura Técnica</span>
+                        <div className="crystal-glass p-12 rounded-[2.5rem] relative overflow-hidden flex items-center justify-center min-h-[160px] shadow-sm border border-white/50">
+                            <div className="brilho-cristalino"></div>
+                            <div className="h-20 flex items-center justify-center relative w-full z-10">
+                              {technologies.map((name, i) => (
+                                  <div key={i} className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ${activeTechTab === i ? 'opacity-100 translate-y-0 scale-105' : 'opacity-0 translate-y-8 scale-90 pointer-events-none'}`}>
+                                      <h3 className="text-xl md:text-2xl font-light tracking-tight shimmer-tech uppercase font-serif text-[#3E2723]">
+                                          {name}
+                                      </h3>
+                                  </div>
+                              ))}
+                            </div>
+                        </div>
+                    </section>
+                  </main>
+
+                  <footer className="mt-16 pb-8">
+                    <div className="flex flex-col items-center gap-8">
+                      <div className="bg-white/50 backdrop-blur-2xl border border-white/80 rounded-full px-6 py-3 flex items-center gap-10 shadow-lg">
+                        <button onClick={() => { setShowContact({ type: 'tel', value: '+351 938 314 308' }); setCopied(false); }} className="p-2 text-stone-600 hover:text-[#3E2723] transition-colors">
+                          <LucideIcon name="Phone" size={18} />
+                        </button>
+                        <button onClick={() => { setShowContact({ type: 'email', value: 'aleydafigueira66@gmail.com' }); setCopied(false); }} className="p-2 text-stone-600 hover:text-[#3E2723] transition-colors">
+                          <LucideIcon name="Mail" size={18} />
+                        </button>
+                        <a href="https://instagram.com/lunaraflorenceoficial" target="_blank" rel="noopener noreferrer" className="p-2 text-stone-600 hover:text-[#3E2723] transition-colors">
+                          <LucideIcon name="Instagram" size={18} />
+                        </a>
+                      </div>
+                      <div className="text-center space-y-2">
+                        <p className="text-[9px] uppercase tracking-[0.3em] opacity-40">Profundo • Autoral • Editorial</p>
+                        <p className="text-[8px] uppercase tracking-[0.2em] opacity-20 font-bold">Impossível de Replicar</p>
+                      </div>
+                    </div>
+                  </footer>
+                </div>
+              )}
+
+              {/* MODAL COLABORAÇÃO */}
+              {showCollabModal && (
+                <div className="fixed inset-0 z-[90] flex items-center justify-center px-6">
+                  <div className="absolute inset-0 bg-[#3E2723]/30 backdrop-blur-xl" onClick={() => setShowCollabModal(false)}></div>
+                  <div className="relative w-full max-w-md bg-white border border-stone-100 rounded-none p-12 shadow-2xl animate-in zoom-in-95 duration-500 text-[#3E2723]">
+                    <header className="text-center mb-12">
+                      <div className="w-12 h-12 rounded-full border border-stone-100 flex items-center justify-center mx-auto mb-6 shadow-sm">
+                         <LucideIcon name="Gem" className="text-[#3E2723]" size={20} strokeWidth={1} />
+                      </div>
+                      <h3 className="text-[10px] uppercase tracking-[0.5em] font-bold mb-4">Parceria & Colaboração</h3>
+                      <p className="text-sm font-light leading-relaxed opacity-60 italic">"Podes copiar os dados de contacto abaixo para iniciarmos a arquitetura do seu projeto."</p>
+                    </header>
+                    <div className="space-y-4">
+                      <button onClick={() => copyToClipboard('+351 938 314 308', 'phone')} className="w-full py-6 border border-stone-100 flex items-center justify-between px-8 hover:bg-stone-50 transition-all group">
+                        <div className="flex items-center gap-5">
+                          <LucideIcon name="Phone" size={18} strokeWidth={1.2} className="text-stone-400 group-hover:text-[#3E2723]" />
+                          <div className="text-left">
+                            <span className="block text-[10px] uppercase tracking-[0.2em] font-bold">Ligar / Número</span>
+                            <span className="block text-[10px] font-light opacity-50">+351 938 314 308</span>
+                          </div>
+                        </div>
+                        {lastCopied === 'phone' ? <LucideIcon name="Check" size={14} className="text-green-600" /> : <LucideIcon name="Copy" size={14} className="text-stone-300" />}
+                      </button>
+                      <button onClick={() => copyToClipboard('aleydafigueira66@gmail.com', 'email')} className="w-full py-6 border border-stone-100 flex items-center justify-between px-8 hover:bg-stone-50 transition-all group">
+                        <div className="flex items-center gap-5">
+                          <LucideIcon name="Mail" size={18} strokeWidth={1.2} className="text-stone-400 group-hover:text-[#3E2723]" />
+                          <div className="text-left">
+                            <span className="block text-[10px] uppercase tracking-[0.2em] font-bold">E-mail Profissional</span>
+                            <span className="block text-[10px] font-light opacity-50">aleydafigueira66@gmail.com</span>
+                          </div>
+                        </div>
+                        {lastCopied === 'email' ? <LucideIcon name="Check" size={14} className="text-green-600" /> : <LucideIcon name="Copy" size={14} className="text-stone-300" />}
+                      </button>
+                      <div className="p-10 bg-[#3E2723]/5 border-l-2 border-[#3E2723] flex flex-col items-center text-center space-y-6">
+                        <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm border border-stone-100">
+                           <LucideIcon name="MessageSquare" size={24} strokeWidth={1} className="text-[#3E2723]" />
+                        </div>
+                        <p className="text-[11px] leading-relaxed font-light opacity-80 max-w-[240px]">
+                          O número de WhatsApp é o mesmo dedicado a chamadas (+351 938 314 308). Entre em contacto para iniciarmos a nossa parceria.
+                        </p>
+                      </div>
+                    </div>
+                    <button onClick={() => setShowCollabModal(false)} className="mt-10 w-full py-4 text-[9px] uppercase tracking-[0.4em] font-light text-stone-400 hover:text-stone-800 transition-colors border-t border-stone-50">Regressar ao Menu</button>
+                  </div>
+                </div>
+              )}
+
+              {/* MODAIS CONTEÚDO */}
+              {activeModal && (
+                <div className="fixed inset-0 z-[70] flex items-center justify-center px-6">
+                  <div className="absolute inset-0 bg-[#3E2723]/10 backdrop-blur-md" onClick={() => setActiveModal(null)}></div>
+                  <div className="relative w-full max-w-md bg-[#FDFDFD] border border-white rounded-[3rem] p-10 shadow-2xl animate-in zoom-in-95 duration-500 max-h-[85vh] overflow-y-auto custom-scrollbar text-[#3E2723]">
+                    <header className="flex items-center justify-between mb-10">
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-2xl bg-[#3E2723] text-white flex items-center justify-center shadow-lg">
+                          {activeModal.icon}
+                        </div>
+                        <h3 className="text-xs uppercase tracking-[0.3em] font-bold">{activeModal.title}</h3>
+                      </div>
+                      <button onClick={() => setActiveModal(null)} className="p-2 hover:bg-stone-100 rounded-full transition-colors text-stone-400">
+                        <LucideIcon name="X" size={20} strokeWidth={1} />
+                      </button>
+                    </header>
+                    <div className="text-[#3E2723]/90">{activeModal.content}</div>
+                    <button onClick={() => setActiveModal(null)} className="mt-12 w-full py-5 rounded-3xl bg-[#3E2723] text-white text-[10px] uppercase tracking-[0.3em] font-light shadow-xl transition-all hover:bg-[#5D4037]">Regressar ao Ateliê</button>
+                  </div>
+                </div>
+              )}
+
+              {/* MODAL CONTACTO FOOTER */}
+              {showContact.type && (
+                <div className="fixed inset-0 z-[80] flex items-center justify-center px-6">
+                  <div className="absolute inset-0 bg-[#3E2723]/40 backdrop-blur-md" onClick={() => setShowContact({ type: null, value: '' })}></div>
+                  <div className="relative bg-[#FDFDFD] border border-white rounded-[2.5rem] p-10 shadow-2xl text-center max-w-sm w-full animate-in fade-in slide-in-from-bottom-4 duration-300">
+                    <h4 className="text-[10px] uppercase tracking-widest text-stone-400 mb-2 font-bold">Informação de Contacto</h4>
+                    <p className="text-lg font-light text-[#3E2723] mb-8 select-all tracking-tight break-all font-serif">{showContact.value}</p>
+                    <div className="flex flex-col gap-3">
+                      <button onClick={() => copyToClipboard(showContact.value)} className="w-full py-4 bg-[#3E2723] text-white rounded-2xl text-[10px] uppercase tracking-widest hover:bg-[#5D4037] flex items-center justify-center gap-3 transition-all font-bold">
+                        {copied ? <LucideIcon name="Check" size={14} /> : <LucideIcon name="Copy" size={14} />}
+                        {copied ? 'Copiado' : 'Copiar Informação'}
+                      </button>
+                      <button onClick={() => setShowContact({ type: null, value: '' })} className="w-full py-4 bg-stone-50 border border-stone-100 rounded-2xl text-[10px] uppercase tracking-widest text-stone-400 font-bold hover:bg-stone-100">Fechar</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
